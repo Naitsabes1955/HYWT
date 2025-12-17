@@ -1,0 +1,133 @@
+Para insertar tus propios archivos locales en un <iframe>, el proceso es muy similar a insertar una imagen (<img>) o un enlace (<a>). La clave está en la ruta del archivo.
+
+Si estás construyendo un "Mini OS" (Sistema Operativo web), lo ideal es que uses rutas relativas.
+
+1. La estructura de carpetas
+Imagina que tienes esta organización en tu proyecto:
+
+index.html (Tu archivo principal del Mini OS)
+
+apps/ (Carpeta donde guardas tus aplicaciones internas)
+
+calendario.html
+
+calculadora.html
+
+2. El código HTML
+Para que calendario.html aparezca dentro de tu index.html, usarías este código:
+
+HTML
+
+<div class="ventana-os">
+    <div class="barra-superior">Calendario v1.0</div>
+    
+    <iframe 
+        src="apps/calendario.html" 
+        title="Aplicación de Calendario"
+        class="iframe-app">
+    </iframe>
+</div>
+3. El CSS para que parezca una "Ventana"
+Para que no parezca un simple recuadro, puedes darle estilos que simulen una ventana de sistema operativo:
+
+CSS
+
+/* El contenedor de la 'ventana' */
+.ventana-os {
+    width: 400px;
+    height: 500px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    overflow: hidden; /* Corta el iframe para que respete el borde redondeado */
+    display: flex;
+    flex-direction: column;
+}
+
+/* La barra de título de la ventana */
+.barra-superior {
+    background: #333;
+    color: white;
+    padding: 10px;
+    font-family: sans-serif;
+}
+
+/* El iframe ocupando el resto del espacio */
+.iframe-app {
+    flex-grow: 1; /* Ocupa todo el espacio disponible */
+    border: none;
+    width: 100%;
+}
+Cosas que debes tener en cuenta con archivos propios:
+Comunicación (PostMessage): Como es tu propio archivo, podrías querer que el calendario le avise al "Mini OS" algo (por ejemplo, "cerrar ventana"). Para eso se usa window.parent.postMessage().
+
+Rutas de estilos dentro del calendario: Recuerda que dentro de calendario.html, las rutas de CSS o imágenes deben ser relativas a ese archivo, no al index.html principal.
+
+Transparencia: Si quieres que el fondo del calendario sea transparente para que se vea el fondo de pantalla de tu "OS", asegúrate de que el body de calendario.html tenga background: transparent;.
+
+Scrollbars: Si no quieres que aparezcan las barras de desplazamiento feas del navegador dentro de tu ventana, usa overflow: hidden; en el CSS del archivo calendario.html.
+
+
+
+
+
+
+
+Supongo que te refieres a los iFrames (Inline Frames). Un <iframe> es básicamente una "ventana" dentro de tu página web que te permite mostrar otra página web o un recurso externo (como un video de YouTube o un mapa de Google) sin que el usuario tenga que salir de tu sitio.
+
+Aquí tienes todo lo que debes saber para usarlos correctamente:
+
+1. La Estructura Básica
+Para insertar un iFrame, necesitas la etiqueta <iframe> y el atributo src (la dirección de la página que quieres mostrar).
+
+HTML
+
+<iframe src="https://www.ejemplo.com" width="600" height="400" title="Descripción del contenido"></iframe>
+2. Atributos que "Debes Tener en Cuenta"
+Para que un iFrame funcione bien y sea seguro, no basta con el src. Estos son los comandos clave:
+
+title (Fundamental para Accesibilidad): Siempre pon un título descriptivo. Los lectores de pantalla para personas con discapacidad visual lo necesitan para saber qué hay dentro del cuadro.
+
+loading="lazy": Esto mejora la velocidad de tu página. El iFrame solo se cargará cuando el usuario haga scroll y esté cerca de verlo.
+
+allowfullscreen: Permite que el contenido (como un video) se pueda poner en pantalla completa.
+
+sandbox (Seguridad): Es como un "filtro de seguridad". Si el sitio que estás insertando es sospechoso, sandbox evita que ejecuten scripts maliciosos o abran ventanas emergentes automáticamente.
+
+Uso: <iframe src="..." sandbox="allow-scripts allow-same-origin"></iframe>
+
+3. Cómo darle estilo con CSS
+Por defecto, los iFrames tienen un borde un poco feo. Puedes personalizarlo así:
+
+CSS
+
+iframe {
+    border: none;               /* Quita el borde por defecto */
+    border-radius: 15px;        /* Redondea las esquinas */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Le da profundidad */
+    width: 100%;                /* Lo hace ocupar todo el ancho del contenedor */
+    max-width: 800px;           /* Pero que no pase de 800px */
+}
+4. El Gran Desafío: iFrames Responsivos
+El problema de los iFrames es que no mantienen su proporción (aspect ratio) fácilmente cuando achicas la pantalla. Para solucionar esto, hoy en día usamos CSS moderno:
+
+CSS
+
+.contenedor-iframe {
+    aspect-ratio: 16 / 9; /* Mantiene la proporción de video estándar */
+    width: 100%;
+}
+
+.contenedor-iframe iframe {
+    width: 100%;
+    height: 100%;
+}
+5. Limitaciones y Advertencias (¡Muy importante!)
+No todas las páginas se pueden meter en un iFrame. Debes tener en cuenta estos 3 puntos:
+
+X-Frame-Options (Bloqueo): Sitios como Google, Facebook o Amazon prohíben ser insertados en iFrames por seguridad (para evitar ataques llamados Clickjacking). Si intentas ponerlos, verás un error de "Conexión rechazada".
+
+Seguridad (HTTPS): Si tu sitio usa https://, el iFrame también debe ser https://. De lo contrario, el navegador lo bloqueará por ser contenido mixto inseguro.
+
+SEO: El contenido dentro de un iFrame no ayuda al SEO de tu página, ya que Google entiende que ese contenido pertenece a la fuente original (src), no a ti.
+
+Dato curioso: Los widgets de redes sociales (botones de "Like") y los reproductores de música (Spotify) son técnicamente iFrames optimizados.

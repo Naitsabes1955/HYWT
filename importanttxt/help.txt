@@ -1,0 +1,314 @@
+Dominar CSS implica conocer desde las propiedades más básicas de texto hasta las estructuras más complejas de Layout (Grid y Flexbox). Como 200 comandos en una sola lista pueden ser abrumadores, he organizado esta guía por **categorías lógicas** para que puedas consultarla fácilmente.
+
+Aquí tienes las herramientas esenciales para convertirte en un experto en estilos:
+
+---
+
+### 1. Modelo de Caja (Box Model) y Dimensiones
+
+1. **width**: Ancho del elemento.
+2. **height**: Altura del elemento.
+3. **max-width**: Ancho máximo permitido.
+4. **min-width**: Ancho mínimo permitido.
+5. **max-height**: Altura máxima.
+6. **min-height**: Altura mínima.
+7. **padding**: Espacio interno total.
+8. **padding-top**: Espacio interno superior.
+9. **padding-right**: Espacio interno derecho.
+10. **padding-bottom**: Espacio interno inferior.
+11. **padding-left**: Espacio interno izquierdo.
+12. **margin**: Espacio externo total.
+13. **margin-top**: Espacio externo superior.
+14. **margin-right**: Espacio externo derecho.
+15. **margin-bottom**: Espacio externo inferior.
+16. **margin-left**: Espacio externo izquierdo.
+17. **border**: Atajo para ancho, estilo y color del borde.
+18. **border-width**: Grosor del borde.
+19. **border-style**: Estilo (solid, dashed, dotted).
+20. **border-color**: Color del borde.
+21. **border-radius**: Redondeado de esquinas.
+22. **box-sizing**: Define cómo se calcula el tamaño (border-box es el estándar).
+23. **outline**: Línea exterior al borde (no ocupa espacio).
+24. **outline-offset**: Espacio entre el borde y el outline.
+25. **overflow**: Controla el contenido que desborda (hidden, scroll, auto).
+26. **overflow-x**: Desborde horizontal.
+27. **overflow-y**: Desborde vertical.
+28. **visibility**: Oculta el elemento pero mantiene su espacio.
+29. **display**: Define el tipo de caja (block, inline, inline-block, none).
+30. **aspect-ratio**: Define una relación de aspecto (ej. 16/9).
+
+### 2. Flexbox (Diseño Flexible)
+
+31. **display: flex**: Activa el contenedor flexible.
+32. **flex-direction**: Dirección de los ejes (row, column).
+33. **justify-content**: Alinea elementos en el eje principal.
+34. **align-items**: Alinea elementos en el eje secundario.
+35. **flex-wrap**: Permite que los elementos salten de línea.
+36. **align-content**: Alinea líneas cuando hay múltiples filas.
+37. **gap**: Espacio entre elementos hijos.
+38. **row-gap**: Espacio entre filas.
+39. **column-gap**: Espacio entre columnas.
+40. **flex-grow**: Capacidad de un hijo para crecer.
+41. **flex-shrink**: Capacidad de un hijo para encogerse.
+42. **flex-basis**: Tamaño inicial de un elemento antes de repartir espacio.
+43. **flex**: Atajo para grow, shrink y basis.
+44. **align-self**: Alineación individual de un hijo.
+45. **order**: Cambia el orden visual de los elementos.
+
+### 3. CSS Grid (Diseño de Rejilla)
+
+46. **display: grid**: Activa el contenedor de rejilla.
+47. **grid-template-columns**: Define las columnas (ej. 1fr 1fr).
+48. **grid-template-rows**: Define las filas.
+49. **grid-template-areas**: Crea un mapa visual del diseño con nombres.
+50. **grid-column**: Define dónde empieza y termina un elemento en columnas.
+51. **grid-row**: Define dónde empieza y termina un elemento en filas.
+52. **grid-area**: Asigna un nombre a un elemento para usar en áreas.
+53. **justify-items**: Alinea contenido horizontalmente dentro de la celda.
+54. **align-items (grid)**: Alinea contenido verticalmente dentro de la celda.
+55. **place-items**: Atajo para justify y align items.
+56. **grid-auto-flow**: Controla cómo se ubican elementos automáticos.
+57. **grid-auto-columns**: Tamaño de columnas creadas implícitamente.
+58. **grid-auto-rows**: Tamaño de filas creadas implícitamente.
+59. **fr**: Unidad de fracción (específica de Grid).
+60. **repeat()**: Función para repetir columnas/filas fácilmente.
+
+### 4. Tipografía y Texto
+
+61. **font-family**: Define la fuente.
+62. **font-size**: Tamaño de la letra.
+63. **font-weight**: Grosor (bold, 400, 700).
+64. **font-style**: Estilo (italic, normal).
+65. **font-variant**: Variantes como versalitas.
+66. **line-height**: Interlineado.
+67. **text-align**: Alineación (left, center, right, justify).
+68. **text-decoration**: Subrayado, tachado.
+69. **text-transform**: Mayúsculas, minúsculas (uppercase, capitalize).
+70. **text-indent**: Sangría de la primera línea.
+71. **letter-spacing**: Espacio entre letras.
+72. **word-spacing**: Espacio entre palabras.
+73. **white-space**: Controla cómo se manejan los espacios en blanco.
+74. **text-shadow**: Sombras en el texto.
+75. **word-break**: Cómo romper palabras al final de línea.
+76. **text-overflow**: Manejo de texto que no cabe (ellipsis).
+77. **color**: Color del texto.
+78. **direction**: Dirección del texto (ltr, rtl).
+79. **vertical-align**: Alineación vertical respecto a la línea base.
+80. **writing-mode**: Dirección de escritura (horizontal, vertical).
+
+### 5. Fondos y Colores
+
+81. **background-color**: Color de fondo.
+82. **background-image**: Imagen de fondo.
+83. **background-repeat**: Si la imagen se repite o no.
+84. **background-size**: Tamaño (cover, contain, auto).
+85. **background-position**: Posición de la imagen.
+86. **background-attachment**: Si el fondo se mueve al hacer scroll (fixed).
+87. **background-clip**: Dónde se aplica el fondo (border-box, content-box).
+88. **background-origin**: Origen de la imagen de fondo.
+89. **background (shorthand)**: Atajo para todas las anteriores.
+90. **linear-gradient()**: Degradados lineales.
+91. **radial-gradient()**: Degradados radiales.
+92. **opacity**: Transparencia del elemento (0 a 1).
+93. **mix-blend-mode**: Cómo mezcla el elemento su color con el fondo.
+
+### 6. Posicionamiento
+
+94. **position: static**: Posición por defecto.
+95. **position: relative**: Relativo a su posición original.
+96. **position: absolute**: Relativo a su ancestro posicionado.
+97. **position: fixed**: Fijo respecto a la ventana del navegador.
+98. **position: sticky**: Se queda pegado al hacer scroll.
+99. **top**: Distancia desde arriba.
+100. **right**: Distancia desde la derecha.
+101. **bottom**: Distancia desde abajo.
+102. **left**: Distancia desde la izquierda.
+103. **z-index**: Orden de apilamiento (profundidad).
+104. **float**: Flota a la izquierda o derecha (menos usado hoy).
+105. **clear**: Limpia los floats anteriores.
+
+---
+
+### 7. Animaciones y Transiciones
+
+106. **transition**: Atajo para efectos de cambio suave.
+107. **transition-property**: Qué propiedad animar.
+108. **transition-duration**: Cuánto dura la transición.
+109. **transition-timing-function**: Curva de velocidad (ease, linear).
+110. **transition-delay**: Retraso antes de empezar.
+111. **@keyframes**: Define los pasos de una animación.
+112. **animation-name**: Nombre del keyframe a usar.
+113. **animation-duration**: Duración de la animación.
+114. **animation-iteration-count**: Cuántas veces se repite (infinite).
+115. **animation-direction**: Dirección (normal, reverse, alternate).
+116. **animation-fill-mode**: Estado final/inicial (forwards, backwards).
+117. **animation-play-state**: Pausar o reproducir (running, paused).
+
+### 8. Transformaciones (2D/3D)
+
+118. **transform**: Aplica transformaciones.
+119. **translate()**: Mueve el elemento en X o Y.
+120. **rotate()**: Gira el elemento.
+121. **scale()**: Cambia el tamaño (escala).
+122. **skew()**: Inclina el elemento.
+123. **transform-origin**: Punto de anclaje de la transformación.
+124. **perspective**: Define la perspectiva 3D.
+125. **backface-visibility**: Muestra o no la cara trasera al girar.
+
+### 9. Selectores Básicos
+
+126. *****: Selector universal.
+127. **element**: Selector de etiqueta (div, p, h1).
+128. **.class**: Selector de clase.
+129. **#id**: Selector de ID único.
+130. **[attr]**: Selector por atributo.
+131. **A B**: Descendiente (cualquier nivel).
+132. **A > B**: Hijo directo.
+133. **A + B**: Hermano adyacente.
+134. **A ~ B**: Hermanos generales.
+
+### 10. Pseudo-clases (Estados)
+
+135. **:hover**: Al pasar el ratón.
+136. **:active**: Al hacer clic.
+137. **:focus**: Cuando tiene el foco (teclado/clic).
+138. **:visited**: Enlaces ya visitados.
+139. **:first-child**: Primer hijo.
+140. **:last-child**: Último hijo.
+141. **:nth-child(n)**: El hijo número "n".
+142. **:not(x)**: Que no coincida con "x".
+143. **:root**: Selecciona el elemento raíz (para variables).
+144. **:enabled / :disabled**: Estados de inputs.
+145. **:checked**: Checkbox o radio seleccionado.
+
+### 11. Pseudo-elementos (Partes de un elemento)
+
+146. **::before**: Inserta contenido antes del elemento.
+147. **::after**: Inserta contenido después del elemento.
+148. **::first-letter**: Primera letra de un texto.
+149. **::first-line**: Primera línea de un texto.
+150. **::selection**: Parte del texto seleccionada por el usuario.
+151. **::placeholder**: Estilo del texto de ayuda en inputs.
+
+### 12. Listas y Tablas
+
+152. **list-style**: Atajo para listas.
+153. **list-style-type**: Tipo de viñeta (disc, circle, square, none).
+154. **list-style-position**: Viñeta dentro o fuera.
+155. **border-collapse**: Une los bordes de las celdas de una tabla.
+156. **caption-side**: Posición del título de la tabla.
+157. **empty-cells**: Mostrar o no celdas vacías.
+158. **table-layout**: Algoritmo de ancho de tabla (fixed, auto).
+
+### 13. Unidades y Funciones de Medida
+
+159. **px**: Píxeles (absoluto).
+160. **em**: Relativo al tamaño de fuente del padre.
+161. **rem**: Relativo al tamaño de fuente del `<html>`.
+162. **%**: Porcentaje relativo al padre.
+163. **vw**: 1% del ancho de la ventana.
+164. **vh**: 1% del alto de la ventana.
+165. **vmin**: 1% de la dimensión más pequeña de la ventana.
+166. **vmax**: 1% de la dimensión más grande de la ventana.
+167. **calc()**: Realiza cálculos (ej. `100% - 20px`).
+168. **clamp()**: Define un valor mínimo, ideal y máximo.
+169. **min()**: Elige el valor más pequeño de una lista.
+170. **max()**: Elige el valor más grande de una lista.
+
+### 14. Responsive Design (Diseño Adaptativo)
+
+171. **@media**: Regla para aplicar estilos según condiciones.
+172. **(min-width)**: Dispositivos mayores a...
+173. **(max-width)**: Dispositivos menores a...
+174. **(orientation: portrait)**: Pantalla vertical.
+175. **(orientation: landscape)**: Pantalla horizontal.
+176. **@container**: Consultas basadas en el tamaño del contenedor (moderno).
+
+### 15. Filtros y Efectos Visuales
+
+177. **filter**: Aplica efectos (blur, brightness, contrast).
+178. **blur()**: Desenfoca el elemento.
+179. **brightness()**: Ajusta brillo.
+180. **grayscale()**: Escala de grises.
+181. **drop-shadow()**: Sombra que sigue la forma del elemento.
+182. **backdrop-filter**: Desenfoca lo que hay *detrás* del elemento.
+183. **clip-path**: Corta el elemento con formas (círculo, polígono).
+184. **mask-image**: Usa una imagen como máscara de transparencia.
+
+### 16. Propiedades de Interfaz de Usuario
+
+185. **cursor**: Cambia el puntero del ratón (pointer, wait, help).
+186. **user-select**: Controla si el usuario puede copiar texto.
+187. **pointer-events**: Controla si el elemento responde a clics.
+188. **scroll-behavior**: Suaviza el desplazamiento (smooth).
+189. **accent-color**: Cambia el color principal de inputs nativos.
+190. **caret-color**: Color de la línea parpadeante en inputs de texto.
+191. **resize**: Permite al usuario redimensionar (both, horizontal).
+
+### 17. Variables y Lógica
+
+192. **--variable-name**: Declaración de variable personalizada.
+193. **var()**: Uso de una variable.
+194. **content**: Usado en `::before/::after` para insertar texto/iconos.
+195. **attr()**: Extrae el valor de un atributo HTML para CSS.
+196. **url()**: Carga recursos externos (imágenes, fuentes).
+
+### 18. Otras Propiedades Útiles
+
+197. **all**: Resetea todas las propiedades a su valor inicial.
+198. **will-change**: Avisa al navegador de cambios para optimizar rendimiento.
+199. **object-fit**: Cómo se ajustan imágenes/videos en su contenedor.
+200. **object-position**: Alineación de la imagen dentro de su contenedor.
+
+---
+
+**¿Te gustaría que profundice en el uso de alguna de estas categorías, como por ejemplo crear una estructura completa de Grid o Flexbox?**
+1. Estructura con Flexbox (1D Layout)
+Flexbox se basa en un Contenedor y sus Hijos. Es perfecto para menús de navegación, barras laterales o centrado de elementos simples.
+
+Comandos del Contenedor (Padre)
+display: flex; → Activa el modo flexible.
+
+flex-direction: row | column; → Define si los hijos se alinean horizontal o verticalmente.
+
+justify-content: center | space-between | flex-start; → Alinea los hijos en el eje principal (horizontal si es row).
+
+align-items: center | stretch | flex-end; → Alinea los hijos en el eje perpendicular (vertical si es row).
+
+flex-wrap: wrap; → Permite que los elementos pasen a la siguiente línea si no caben.
+
+gap: 20px; → Crea espacio uniforme entre los hijos.
+
+Comandos de los Elementos (Hijos)
+flex-grow: 1; → El hijo crece para ocupar el espacio sobrante.
+
+flex-shrink: 0; → Evita que el hijo se haga más pequeño de su tamaño original.
+
+flex-basis: 200px; → Establece el tamaño inicial antes de distribuir el espacio.
+
+align-self: flex-end; → Permite a un solo hijo romper la alineación del padre.
+
+2. Estructura con CSS Grid (2D Layout)
+Grid permite crear maquetas complejas (como un periódico o un dashboard) controlando filas y columnas al mismo tiempo.
+
+Comandos del Contenedor (Padre)
+display: grid; → Activa la rejilla.
+
+grid-template-columns: repeat(3, 1fr); → Crea 3 columnas de igual tamaño.
+
+grid-template-rows: 100px auto 100px; → Define la altura de las filas (cabecera, cuerpo, pie).
+
+grid-template-areas: → Permite dibujar el diseño con palabras (ej: "header header" "main sidebar").
+
+column-gap / row-gap: → Espaciado específico entre columnas o filas.
+
+justify-items: center; → Alinea el contenido de todas las celdas horizontalmente.
+
+align-items: center; → Alinea el contenido de todas las celdas verticalmente.
+
+Comandos de los Elementos (Hijos)
+grid-column: 1 / 3; → Hace que un elemento ocupe desde la columna 1 hasta la 3.
+
+grid-row: span 2; → Hace que un elemento se extienda por 2 filas.
+
+grid-area: header; → Asigna el elemento a un área definida en el padre.

@@ -1,0 +1,30 @@
+Móviles Pequeños	< 480px	iPhones antiguos, teléfonos compactos.
+Móviles Grandes	480px - 767px	Teléfonos modernos en vertical (Portrait).
+Tablets	768px - 1023px	iPads y tablets Android en vertical.
+Laptops / Tablets Pro	1024px - 1279px	iPads en horizontal, MacBooks Air, Laptops pequeñas.
+Escritorio (Desktop)	1280px - 1535px	Monitores estándar de oficina.
+Pantallas Grandes	> 1536px	Monitores 4K, TVs o pantallas Ultra-wide.
+
+/* 1. Estilos base (Móvil) - Se aplican a todos */
+.contenedor {
+  display: flex;
+  flex-direction: column; 
+}
+
+/* 2. Tablets (desde 768px) */
+@media (min-width: 768px) {
+  .contenedor {
+    flex-direction: row; /* El diseño se pone de lado */
+  }
+}
+
+/* 3. Laptops y Escritorio (desde 1024px) */
+@media (min-width: 1024px) {
+  .contenedor {
+    gap: 50px; /* Más espacio cuando hay pantalla de sobra */
+  }
+}
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+Para Grid (Galerías automáticas): No necesitas media queries si usas auto-fit. Esto crea columnas que se ajustan solas según el espacio:
+No diseñes solo para el "iPhone 15" o el "Samsung S23". Usa las herramientas de desarrollador de tu navegador (F12) y arrastra el ancho de 
+la pantalla lentamente; donde veas que el diseño "se rompe" o se ve mal, ese es tu punto de ruptura ideal.

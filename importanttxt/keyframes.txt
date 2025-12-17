@@ -1,0 +1,124 @@
+@keyframes Rule: Define la secuencia de la animación y sus puntos clave.
+
+animation Properties: Aplica la animación definida por @keyframes a un elemento específico y controla su duración, repetición, etc.
+
+1. La Regla @keyframes
+Aquí es donde defines cómo se comporta la animación en diferentes puntos de su "línea de tiempo".
+
+CSS
+
+@keyframes nombreDeTuAnimacion {
+  0% { /* Opcional: Estado inicial de la animación */
+    transform: translateX(0); /* Ejemplo: Empieza en su posición original */
+    opacity: 1;
+  }
+  
+  50% { /* Estado intermedio */
+    transform: translateX(100px); /* Ejemplo: Se mueve 100px a la derecha */
+    background-color: blue;
+  }
+  
+  100% { /* Opcional: Estado final de la animación */
+    transform: translateX(0); /* Ejemplo: Vuelve a su posición original */
+    opacity: 0.5;
+  }
+}
+.mi-elemento {
+  animation-name: nombreDeTuAnimacion; /* ¡El nombre que definiste arriba! */
+  animation-duration: 2s;            /* La animación dura 2 segundos */
+  animation-timing-function: ease-in-out; /* Curva de velocidad (más suave) */
+  animation-delay: 0.5s;             /* Espera 0.5 segundos antes de empezar */
+  animation-iteration-count: infinite; /* Se repite infinitamente */
+  animation-direction: alternate;      /* Alterna entre adelante y atrás */
+  animation-fill-mode: forwards;       /* Mantiene el estado final al terminar */
+}
+animation-name: (Obligatorio) El nombre de tu @keyframes.
+
+animation-duration: Cuánto tiempo tarda una iteración completa (ej: 2s, 500ms).
+
+animation-timing-function: Cómo progresa la velocidad (ej: linear, ease, ease-in, ease-out, cubic-bezier(...)).
+
+animation-delay: Retraso antes de que empiece la animación.
+
+animation-iteration-count: Número de veces que se repite (ej: 3, infinite).
+
+animation-direction: normal, reverse, alternate (adelante y atrás), alternate-reverse.
+
+animation-fill-mode: Qué pasa antes y después de la animación (none, forwards, backwards, both).
+
+animation-play-state: running o paused.
+
+animation (shorthand): Puedes combinar todas estas propiedades en una sola línea: animation: nombreDeTuAnimacion 2s ease-in-out 0.5s infinite alternate forwards;
+
+.carousel-container {
+  width: 800px; /* Ancho fijo para el carrusel */
+  height: 400px; /* Alto fijo */
+  overflow: hidden; /* Muy importante para ocultar las imágenes que no se ven */
+  margin: 50px auto; /* Centrar el carrusel */
+  border: 5px solid #333;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.carousel-track {
+  display: flex; /* Para poner las imágenes en una fila */
+  width: 300%; /* ¡Importante! 3 imágenes * 100% cada una */
+  height: 100%;
+  animation: slideShow 15s ease-in-out infinite alternate; /* Aplica la animación */
+}
+
+.carousel-track img {
+  width: 33.33%; /* Cada imagen ocupa un tercio del ancho total del track */
+  height: 100%;
+  object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionar */
+}
+
+/* Definición de la animación */
+@keyframes slideShow {
+  0% {
+    transform: translateX(0); /* Primera imagen visible */
+  }
+  25% {
+    transform: translateX(0); /* Se mantiene un tiempo en la primera imagen */
+  }
+  33.33% { /* Punto de transición hacia la segunda imagen */
+    transform: translateX(-33.33%); /* Mueve el track a la izquierda para ver la segunda */
+  }
+  58.33% {
+    transform: translateX(-33.33%); /* Se mantiene un tiempo en la segunda imagen */
+  }
+  66.66% { /* Punto de transición hacia la tercera imagen */
+    transform: translateX(-66.66%); /* Mueve el track para ver la tercera */
+  }
+  91.66% {
+    transform: translateX(-66.66%); /* Se mantiene un tiempo en la tercera imagen */
+  }
+  100% {
+    transform: translateX(0); /* Opcional: Podría volver a la primera directamente */
+  }
+}
+Explicación del Carrusel:
+.carousel-container: Es la ventana visible. Tiene un overflow: hidden; para que solo se vea una imagen a la vez.
+
+.carousel-track: Es el "rizo" que contiene todas las imágenes.
+
+display: flex; las pone en fila.
+
+width: 300%; (o número_de_imágenes * 100%) es crucial. Si tienes 3 imágenes, el track es 3 veces más ancho que el contenedor.
+
+animation: slideShow 15s ease-in-out infinite alternate; → La animación dura 15 segundos, se repite infinitamente y va de adelante hacia atrás (alternate).
+
+.carousel-track img: Cada imagen ocupa el 33.33% del ancho del carousel-track, es decir, el 100% del carousel-container (33.33% de 300% es 100%).
+
+@keyframes slideShow:
+
+0% a 25%: Muestra la primera imagen (posición translateX(0)).
+
+33.33%: Se mueve a la izquierda para mostrar la segunda imagen (translateX(-33.33%)).
+
+58.33%: Se mantiene en la segunda imagen.
+
+66.66%: Se mueve a la izquierda para mostrar la tercera imagen (translateX(-66.66%)).
+
+91.66%: Se mantiene en la tercera imagen.
+
+Como la animación es alternate, luego hará el camino inverso de 91.66% a 0%, mostrando las imágenes en orden inverso.

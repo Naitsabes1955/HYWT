@@ -1,0 +1,169 @@
+Crear el repositorio en GitHub
+
+Entra a github.com
+
+Botón New repository
+
+Pon nombre al repo
+
+❌ NO marques README, ni .gitignore, ni license
+
+Click en Create repository
+
+2️⃣ Abrir la terminal en tu carpeta del proyecto
+
+Tu carpeta debe contener los archivos que quieres subir.
+
+En Windows:
+
+Abre la carpeta
+
+Clic derecho → Abrir en Terminal
+
+3️⃣ Inicializar Git en la carpeta
+git init
+
+4️⃣ Conectar la carpeta con GitHub
+git remote add origin https://github.com/USUARIO/NOMBRE_REPO.git
+
+
+Ejemplo:
+
+git remote add origin https://github.com/Naitsabes1955/exito.git
+
+5️⃣ Ver archivos
+git status
+
+6️⃣ Agregar todos los archivos
+git add .
+
+7️⃣ Crear el commit
+git commit -m "Primer commit"
+
+8️⃣ Subir los archivos a GitHub
+git branch -M main
+git push -u origin main
+
+9️⃣ (Opcional) Publicar página web
+
+Settings → Pages
+
+Branch: main
+
+Folder: / (root)
+
+Save
+
+URL:
+
+https://USUARIO.github.io/NOMBRE_REPO/
+
+🔁 PARA CAMBIOS FUTUROS
+
+Cada vez que cambies algo:
+
+git add .
+git commit -m "Mensaje del cambio"
+git push
+
+📌 COMANDOS CLAVE (en una línea)
+git init
+git remote add origin URL
+git add .
+git commit -m "mensaje"
+git push
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PASOS PARA CLONAR UN REPOSITORIO DE GITHUB A TU PC
+1️⃣ Copiar la URL del repositorio
+
+En GitHub:
+
+Entra al repositorio
+
+Botón Code
+
+Copia la URL (HTTPS)
+
+Ejemplo:
+
+https://github.com/USUARIO/NOMBRE_REPO.git
+
+2️⃣ Abrir la terminal en la carpeta donde lo quieres clonar
+
+Ejemplo: Descargas o Documentos
+
+En Windows:
+
+Abre la carpeta
+
+Clic derecho → Abrir en Terminal
+
+3️⃣ Clonar el repositorio
+
+En la terminal escribe:
+
+git clone https://github.com/USUARIO/NOMBRE_REPO.git
+
+
+Ejemplo:
+
+git clone https://github.com/Naitsabes1955/exito.git
+
+4️⃣ Entrar a la carpeta clonada
+cd exito
+
+5️⃣ Verifica que todo esté correcto
+git status
+
+
+Debe decir:
+
+On branch main
+nothing to commit, working tree clean
+
+🎉 LISTO
+
+Ahora:
+
+El proyecto está en tu PC
+
+Conectado a GitHub
+
+Puedes editar archivos
+
+🔁 Para trabajar y subir cambios
+git add .
+git commit -m "Mensaje"
+git push
+
+🧠 Extra (ver ramas)
+git branch
+
+
+Ver todas las ramas:
+
+git branch -a

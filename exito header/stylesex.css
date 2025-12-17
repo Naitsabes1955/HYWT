@@ -1,0 +1,415 @@
+/* Estilos Generales y Reset Básico */
+body {
+    margin: 0;
+    font-family:'Inter', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header {
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Mantener fijo en la parte superior al hacer scroll */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* --- 1. Fila Superior Amarilla (HEADER) --- */
+
+.header-ini {
+    background-color: #ffe800; 
+    display: flex;
+    align-items: center;
+    height: 70px; 
+    /* Distribuye los elementos (izquierda, centro, derecha) */
+    justify-content: space-between; 
+}
+
+/* 1.1 Columna Izquierda (Logo y Menú) */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+
+.Logo {
+    height: 35px;
+    width: auto;
+    padding: 15px 20px;
+    padding-left: 100px;
+}
+/*SIDEBAR COMPLETE*/
+.Logo1 {
+    height: 70px;
+    width: auto;
+    padding: 15px 20px;
+    background: #ffe800;
+}
+.Logo1 img{
+    height: 35px;
+    width: auto;
+    padding: 15px 20px;
+}
+.Logo1:hover{
+    background: #ffe800;
+}
+/* Estilo del botón de cierre (la X) dentro del Sidebar */
+.Close-Button {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+}
+/* 1.1.1 Botón del Menú */
+.Button {
+    /* **CORRECCIÓN: Quitar posición fija para que se integre** */
+    position: static; 
+    padding: 5px 10px;
+    background-color: transparent;
+    color: rgb(0, 0, 0);
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px; 
+    border-radius: 5px;
+}
+
+#SideBar{
+    position: fixed;
+    list-style: none;
+    width: 350px;
+    height: 100%;
+    top: 0;
+    background-color: #fff; 
+    padding-top: 0px auto;
+    z-index: 1000;
+    transform: translateX(-2000px); 
+    transition: transform 0.035s ease-in-out;
+    overflow-y: auto;
+}
+
+#Menu:checked ~ #SideBar{
+    transform: translateX(0); 
+}
+
+/* 1.1.3 Overlay para oscurecer el fondo al abrir el menú */
+#Page-Overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* CORRECCIÓN: Fondo negro semi-transparente (0.5 de opacidad) */
+    background-color: rgba(0, 0, 0, 0.3); 
+    z-index: 999; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: pointer;
+}
+
+#Menu:checked ~ #Page-Overlay {
+    opacity: 1; 
+    visibility: visible;
+}
+.entersb{
+    padding-left: 40px auto;
+}
+
+.entersb li h4 {
+    width: 100%; 
+    padding: 3px ;
+    border-bottom: 1px solid #333;
+    text-align: left; 
+}
+.entersb li .H4 {
+    width: 100%; 
+    padding: 3px;
+    text-align: left; 
+    justify-content: left;
+}
+.entersb li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    word-spacing: 0.4;
+    padding: 10px 20px;
+}
+
+.entersb li:not(:has(img, h4)):hover {
+    background-color: #f4f4f4;;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+.min-text{
+    background: orange;
+    color: white;
+    font-size: 10px;
+    padding: 2px 3px;
+    border-radius: 7px;
+}
+
+/* 1.2 Barra de Búsqueda */
+.busqueda {
+    flex-grow: 1; 
+    display: flex;
+    max-width: 500px; 
+    background-color: white;
+    border-radius: 4px;
+    /* CORRECCIÓN: Usamos un borde único en el contenedor */
+    border: 1px solid #ccc; 
+    margin: 0 20px; 
+    box-sizing: border-box;
+    overflow: hidden; /* Asegura que la entrada y el botón queden dentro */
+}
+
+.search-input {
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-button {
+    background-color: #f0f0f0;
+    border: none; /* Quitamos el borde individual */
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    transition: background-color 0.2s;
+    /* CORRECCIÓN: Añadir un borde izquierdo para separar del input */
+    border-left: 1px solid #ccc; 
+}
+
+
+/* 1.3 Columna Derecha (Recibido y Íconos de Usuario) */
+.header-right {
+    display: flex;
+    align-items: center;
+    /* CORRECCIÓN: Espacio adecuado */
+    gap: 20px; 
+    padding-right: 200px;
+}
+
+.receive-option {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    line-height: 1.2;
+    text-align: right;
+    font-weight: 500;
+    color: #333;
+    gap: 5px; 
+    padding-top: 15px;
+}
+
+.receive-option span {
+    display: block; /* Para permitir el <br> */
+    text-align: right;
+    border-bottom: 1px solid #333;
+    font: bold;
+
+}
+
+
+.user-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.user-icons a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: #333;
+}
+
+.user-icons .fas {
+    font-size: 20px;
+    margin-bottom: 3px;
+}
+
+/* --- 2. Fila Inferior Gris --- */
+
+.header-bottom-bar {
+    background-color: #e0e0e0;
+    display: flex;
+    padding: 0 20px;
+    height: 40px; 
+    border-bottom: 1px solid #ccc;
+    /* CORRECCIÓN: Añadir un borde superior sutil para evitar la 'línea blanca' */
+    border-top: 1px solid #e0e0e0; 
+}
+
+.nav-links-main {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links-secondary {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    margin-left: 30px;
+}
+
+.nav-item {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 40px; 
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 5px; 
+}
+
+.nav-item.is-active {
+    background-color: white;
+    border-top: 3px solid #ff7a00;
+    /* CORRECCIÓN: Eliminar márgenes y paddings desplazados */
+    margin-top: 0; 
+    padding-top: 0;
+}
+
+
+/* --- 3. CONTENIDO PRINCIPAL (MAIN) --- */
+
+main {
+    max-width: 1280px; 
+    margin: 0 auto; 
+    padding: 0 10px; 
+}
+
+main li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+}
+
+.divisiones {
+    width: 100%; 
+    font-size: 22px;
+    text-align: left; 
+    margin: 1.5rem auto 1rem auto; 
+    padding-left: 0; 
+    font-weight: bold;
+}
+
+/* Estilo para las cuadrículas de categorías (CLAVE para las imágenes 4 a 12) */
+.categoria-grid {
+    width: 100%;
+    display: grid;
+    /* 4 columnas iguales con un gap de 10px */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 10px; 
+    margin: 10px 0;
+}
+
+/* Estilo para imágenes generales */
+.imagen-body {
+    display: block; 
+    width: 100%; /* Toma el 100% del ancho de su contenedor (sea main li o categoria-grid) */
+    height: auto;
+    border-radius: 8px; 
+    box-sizing: border-box;
+    padding: 0; 
+    margin: 0; 
+}
+
+/* Aplicamos margin solo a las imágenes que actúan como banners grandes (fuera de la cuadrícula) */
+main li > .imagen-body {
+    margin: 10px 0;
+}
+
+.imagen-body:hover{
+    cursor: pointer;}
+.sb-option {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+section ul li{
+    word-spacing: 1px;
+    letter-spacing: 0.3px;
+}
+
+@media screen and (max-width: 1160px){
+    .header-ini .header-bottom-bar{
+    display: flex;
+    flex-direction: row;
+    }
+}
+#body2{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1rem;
+    max-width: 1200px;
+    margin: 4rem auto; /* Centrar y darle espacio superior/inferior */
+    padding: 0 1rem; /* Padding lateral para que no toque los bordes en móviles */
+}
+.imagetry{
+    max-width: 400px;
+    max-height: auto;
+}
+#body3 {
+    /* 1. Definición del fondo con propiedades completas */
+    background: url(fotos/quefacil.gif) no-repeat center center;
+    /* 2. CLAVE: Asegura que la imagen cubra todo el contenedor */
+    background-size: cover; 
+    /* 3. CLAVE: Define una altura mínima para que el banner sea visible 
+          incluso antes de que las imágenes de categoría se carguen. */
+    min-height: 450px; /* Ajusta este valor si tu GIF es más alto o más bajo */
+    /* Estilos de cuadrícula para las imágenes de categoría */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Reduje el minmax a 100px para que quepan 12 elementos */
+    gap: 15px; /* Aumenta el gap para separarlos */
+    width: 100%;
+    max-width: 1280px; 
+    padding: 20px; 
+    box-sizing: border-box; 
+    margin: 10px auto; 
+}
+.position {
+    display: flex; 
+    flex-direction: column; /* Apila la imagen y el texto (si lo agregas) verticalmente */
+    justify-content: flex-start; /* Alinea al inicio */
+    align-items: center; /* Centra horizontalmente la imagen */
+    /* Puedes añadir un pequeño padding y un fondo semi-transparente si el GIF es muy oscuro */
+    padding: 10px;
+}
+
+.imagen-size {
+    /* Establece un tamaño fijo o máximo para la ilustración de la categoría */
+    width: 100px; /* O el tamaño que desees para la imagen */
+    height: auto;
+    object-fit: contain; /* Asegura que la imagen se vea completa */
+    margin-bottom: 5px; /* Espacio si agregas texto */
+}
+.imagen-size:hover{
+    background-color: #ee3124;;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
